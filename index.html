@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<title>Janice's AI Agent MacBook</title>
+<meta name="description" content="Just say what you need. Your AI agent does the work. A picture guide to what's on your MacBook and how to use it for teaching.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Janice's AI Agent MacBook">
+<meta property="og:description" content="Just say what you need. Your AI agent does the work.">
+<meta property="og:url" content="https://moomoogrange.github.io/janice-mac-guide/">
+<meta property="og:image" content="https://moomoogrange.github.io/janice-mac-guide/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#FBF7EF">
+<style>
+:root{
+  --bg:#FBF7EF; --paper:#FFFFFF; --ink:#1F2A44; --sub:#4A5368; --line:#E7DDCB; --soft:#F3ECDF;
+  --teal:#2E7D74; --navy:#2B3A67; --brick:#B5523B; --gold:#E3A64A; --green:#3B9B5A; --yellow:#E0A526;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:20px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
+main{max-width:680px;margin:0 auto;padding:0 22px}
+section{padding:64px 0 40px}
+h1,h2,h3{line-height:1.35;letter-spacing:-0.02em;margin:0}
+h1{font-size:36px;font-weight:800}
+h2{font-size:30px;font-weight:800;margin-bottom:22px}
+h3{font-size:23px;font-weight:800}
+p{margin:0 0 10px}
+.kicker{font-size:18px;font-weight:700;color:var(--teal);letter-spacing:0.02em;margin-bottom:18px}
+.lead{font-size:22px;font-weight:600}
+.quiet{color:var(--sub)}
+.sec-num{display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;
+  font-size:20px;font-weight:800;align-items:center;justify-content:center;margin-bottom:14px}
+hr.rule{border:0;border-top:2px dashed var(--line);margin:0}
+
+/* 머리 */
+.hero{min-height:92vh;min-height:min(92vh,820px);display:flex;flex-direction:column;justify-content:center;padding:48px 0 32px}
+.hero h1 span{display:block}
+.hero h1 .accent{color:var(--teal)}
+.hero-art{margin:26px 0 18px}
+.reassure{background:var(--paper);border-radius:18px;padding:18px 20px;border:2px solid var(--line);font-size:21px;font-weight:700}
+.reassure span{display:block}
+.down{margin-top:28px;text-align:center;color:var(--sub);font-size:18px;transition:opacity .5s}
+.down b{display:block;font-size:28px;line-height:1;animation:bob 1.6s ease-in-out 4}
+.down.gone{opacity:0}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+/* 그림 공통 */
+svg{display:block}
+svg text{font-family:inherit;fill:var(--ink)}
+.t{font-size:18px;font-weight:700}
+.t16{font-size:18px;font-weight:700}
+.tw{fill:#fff!important}
+.fig{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:14px 6px 16px;margin:8px 0 0;position:relative}
+.fig .stage{width:100%;height:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cap{min-height:96px;margin:12px 6px 4px;font-size:21px;font-weight:700;line-height:1.55;text-align:center}
+.cap small{display:block;font-size:18px;font-weight:600;color:var(--sub);margin-bottom:2px}
+.steps{margin:14px 6px 4px;padding-left:1.5em;font-size:20px;font-weight:600}
+.steps li{margin-bottom:6px}
+.motion .steps{display:none}
+html:not(.motion) .cap{display:none}
+html:not(.motion) .replay{display:none}
+.replay{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 2px;min-height:52px;min-width:170px;padding:10px 26px;
+  border-radius:999px;border:2px solid var(--teal);background:#fff;color:var(--teal);font:inherit;font-size:20px;font-weight:800;cursor:pointer}
+.replay:active{background:#E6F2F0}
+.replay svg{width:22px;height:22px}
+.paused-tag{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:rgba(31,42,68,.88);color:#fff;
+  font-size:18px;font-weight:700;padding:6px 16px;border-radius:999px;display:none;white-space:nowrap}
+.fig.paused .paused-tag{display:block}
+.fig.paused *{animation-play-state:paused!important}
+
+/* 보이기·흐리기 */
+.js .stage [data-show]{opacity:0;transition:opacity .6s ease}
+.js .stage [data-show].vis{opacity:1}
+html:not(.js) .stage [data-mid]{display:none}
+.dev{transition:opacity .6s ease}
+.dev.dim use{opacity:.26}.dev.dim text{opacity:.8}
+.vis .k-fly{animation:fly 1.7s ease-in-out .35s both}
+.vis .k-pop{animation:pop .55s cubic-bezier(.3,1.5,.6,1) both;transform-box:fill-box;transform-origin:center}
+.vis .k-out{animation:out 1s ease both}
+.vis .k-warn{animation:warn 2.4s steps(1,end) both}
+.vis .k-blink{animation:blink 1s ease-in-out 3}
+.vis .k-pulse{animation:pulse 1.2s ease-out 2;transform-box:fill-box;transform-origin:center}
+.k-out{opacity:0}
+@keyframes fly{from{transform:translate(var(--fx,0px),var(--fy,0px))}}
+@keyframes pop{from{opacity:0;transform:scale(.5)}}
+@keyframes out{0%,35%{opacity:1}100%{opacity:0}}
+@keyframes warn{0%{fill:var(--yellow)}70%{fill:var(--green)}}
+@keyframes blink{50%{opacity:.15}}
+@keyframes pulse{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(1.6)}}
+
+/* ② 기기 소개 */
+.devices{display:grid;gap:14px;margin-bottom:8px}
+.device{display:grid;grid-template-columns:86px 1fr;gap:16px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.device svg{width:86px;height:76px}
+.device h3{font-size:23px}
+.device h3 small{font-size:18px;font-weight:600;color:var(--sub);margin-left:4px}
+.device p{margin:4px 0 0;font-size:20px}
+.device.laptop h3{color:var(--teal)} .device.home h3{color:var(--navy)} .device.phone h3{color:var(--brick)}
+.sub-h{margin:52px 0 16px}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.pick{min-height:78px;border-radius:18px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:19px;font-weight:800;
+  line-height:1.35;padding:12px 10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pick small{display:block;font-size:18px;font-weight:700;color:var(--brick);margin-top:2px}
+.pick[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pick[aria-pressed="true"] small{color:#F6C9B8}
+.later{display:inline-block;background:#FBE3D9;color:var(--brick);font-size:18px;font-weight:800;border-radius:999px;padding:3px 14px;margin:0 0 8px}
+
+/* ③ 말풍선 */
+.chat{background:#DCE5EC;border-radius:22px;padding:18px 14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:84%;padding:12px 16px;border-radius:18px;font-size:20px;font-weight:600;line-height:1.5;transition:opacity .5s,transform .5s}
+.msg .who{display:block;font-size:18px;font-weight:700;opacity:.85;margin-bottom:2px}
+.msg.me{align-self:flex-end;background:#FCE77A;border-top-right-radius:4px}
+.msg.ai{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.js .chat .msg{opacity:0;transform:translateY(12px)}
+.js .chat .msg.vis{opacity:1;transform:none}
+.note{margin-top:22px;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+.note h3{margin-bottom:8px}
+.note ul{margin:0;padding-left:1.2em}
+.say-end{margin-top:20px;font-size:22px;font-weight:800;text-align:center}
+
+/* ④ 안심 */
+.safe{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.safe li{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:14px 16px;font-size:20px;font-weight:600}
+.safe svg{width:56px;height:56px}
+.small-warn{margin-top:16px;font-size:18px;color:var(--sub)}
+
+/* ⑤ 다음 */
+.cal{width:190px;margin:0 auto 18px}
+.todo{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.todo li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.todo .n{width:40px;height:40px;border-radius:50%;border:3px solid var(--teal);color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:20px}
+.todo b{display:block;font-size:20px}
+.todo span{display:block;color:var(--sub);font-size:19px}
+.spec{margin-top:18px;background:var(--paper);border:3px solid var(--teal);border-radius:22px;padding:22px 20px;text-align:center}
+.spec .name{font-size:26px;font-weight:800;line-height:1.35}
+.spec .name em{font-style:normal;color:var(--teal)}
+.spec .tag{display:inline-block;margin-top:10px;background:#E3F0EE;color:var(--teal);font-weight:800;font-size:18px;border-radius:999px;padding:4px 14px}
+.spec .price{margin-top:12px;font-size:20px;font-weight:700}
+.spec .price small{display:block;font-size:18px;font-weight:600;color:var(--sub)}
+.pick-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:19px;background:var(--paper);border-radius:16px;overflow:hidden}
+.pick-table td{padding:12px 14px;border-bottom:2px solid var(--line)}
+.pick-table td:first-child{color:var(--sub);font-weight:600;width:38%}
+.pick-table td:last-child{font-weight:800}
+.sample{margin-top:34px;background:var(--soft);border-radius:24px;padding:24px 18px}
+.sample h3{text-align:center;margin:0 0 4px}
+.sample .hint{text-align:center;color:var(--sub);font-size:18px;margin:0 0 20px}
+.sample .lbl{display:block;text-align:center;font-weight:800;color:var(--teal);font-size:18px;margin:22px 0 10px}
+.sample svg.cover{display:block;width:min(300px,86%);margin:0 auto;filter:drop-shadow(0 10px 18px rgba(31,42,68,.18))}
+.toc,.pg{background:#fff;border-radius:6px;box-shadow:0 8px 18px rgba(31,42,68,.12);padding:26px 22px;max-width:420px;margin:0 auto;font-family:"Nanum Myeongjo","AppleMyungjo",serif}
+.toc h4{text-align:center;letter-spacing:.4em;font-size:20px;margin:0 0 18px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{display:flex;gap:8px;align-items:baseline;font-size:18px;padding:7px 0;border-bottom:1px dotted #CFC4B0}
+.toc li .t{flex:1}
+.toc li small{display:block;font-size:18px;color:var(--sub)}
+.toc li.part{border:0;padding-top:14px;font-weight:800;color:var(--brick);font-family:inherit}
+.toc .pn{color:var(--sub);font-variant-numeric:tabular-nums}
+.pg .ch{font-size:18px;color:var(--brick);font-weight:800;margin:0}
+.pg h4{font-size:22px;margin:6px 0 14px;line-height:1.4}
+.pg p{font-size:18px;line-height:1.85;margin:0 0 10px}
+.pg .q{font-weight:800}
+.pg .tc{display:inline-block;font-family:var(--sans,inherit);font-size:18px;background:#E3F0EE;color:var(--teal);border-radius:999px;padding:0 10px;margin-left:4px}
+.pg .try{margin-top:14px;border:2px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:18px}
+.pg .try b{color:var(--brick)}
+.pg .qr{display:flex;gap:12px;align-items:center;margin-top:14px;font-size:18px;color:var(--sub)}
+.sample .who-does{margin-top:18px;font-size:18px;color:var(--sub);text-align:center}
+.mic-map{display:block;width:100%;max-width:560px;margin:14px auto 0}
+.scene{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.scene li{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.scene b{display:block;font-size:20px}
+.scene span{display:block;color:var(--sub);font-size:19px;margin-top:2px}
+.scene li.main{border-color:var(--teal)}
+.gear{width:100%;border-collapse:collapse;margin-top:12px;font-size:18px;background:var(--paper);border-radius:16px;overflow:hidden}
+.gear td{padding:12px 14px;border-bottom:2px solid var(--line);vertical-align:top}
+.gear td:first-child{font-weight:800;width:42%}
+.gear td small{display:block;font-size:18px;color:var(--sub)}
+.cost{width:100%;border-collapse:collapse;margin-top:12px;font-size:18px;background:var(--paper);border-radius:16px;overflow:hidden}
+.cost td{padding:11px 12px;border-bottom:2px solid var(--line);vertical-align:top}
+.cost td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.cost td small{display:block;font-size:18px;color:var(--sub);font-weight:600}
+.cost tr.sum td{background:#E3F0EE;font-weight:800;border-bottom:0}
+.cost tr.sum td:last-child{color:var(--teal)}
+.tagk{display:inline-block;font-size:18px;font-weight:800;border-radius:999px;padding:0 8px;margin-left:4px}
+.tagk.ok{background:#E3F0EE;color:var(--teal)}.tagk.est{background:#FBE3D9;color:var(--brick)}
+.total{margin-top:22px;background:var(--ink);color:#fff;border-radius:22px;padding:22px 20px;text-align:center}
+.total b{display:block;font-size:30px;margin-top:4px}
+.total span{display:block;font-size:18px;opacity:.85}
+.plans{display:grid;gap:12px;margin-top:14px}
+.plans div{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.plans div.rec{border-color:var(--teal)}
+.plans b{display:block;font-size:20px}.plans em{font-style:normal;font-weight:800;color:var(--teal);font-size:22px;display:block;margin:2px 0}
+.plans span{display:block;color:var(--sub);font-size:18px}
+.closing{margin-top:30px;background:var(--ink);color:#fff;border-radius:22px;padding:24px 22px;font-size:22px;font-weight:700;text-align:center}
+.closing span{display:block}
+
+/* 접힘 칸 */
+details.setup{margin:40px 0 0;border:2px dashed #CDBFA6;border-radius:18px;background:#F6F0E4}
+details.setup summary{cursor:pointer;padding:18px 20px;font-size:19px;font-weight:800;color:var(--sub);list-style:none}
+details.setup summary::-webkit-details-marker{display:none}
+details.setup summary::before{content:"+";display:inline-block;width:1.2em;font-weight:800}
+details.setup[open] summary::before{content:"−"}
+.setup-body{padding:0 20px 20px;font-size:16px;line-height:1.65}
+.setup-body h4{font-size:17px;margin:20px 0 6px}
+.setup-body ul,.setup-body ol{margin:0;padding-left:1.3em}
+.setup-body li{margin-bottom:4px}
+.mac-cards{display:grid;gap:8px}
+.mac-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.mac-card b{display:block}
+/* ① 일의 갈래 */
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+details.job{background:var(--paper);border:2px solid var(--line);border-radius:20px}
+details.job[open]{grid-column:1/-1;border-color:var(--teal)}
+details.job summary{list-style:none;cursor:pointer;padding:16px 14px 14px;display:flex;flex-direction:column;gap:6px;-webkit-tap-highlight-color:transparent}
+details.job summary::-webkit-details-marker{display:none}
+.job .ji{width:52px;height:52px}
+.job .jn{font-size:22px;font-weight:800;line-height:1.3}
+.job .jq{font-size:18px;font-weight:600;color:var(--sub);line-height:1.5;flex:1}
+.more{font-size:18px;font-weight:800;color:var(--teal);margin-top:4px}
+.more::after{content:" 자세히 보기 ▾"}
+details[open] > summary .more::after{content:" 접기 ▴"}
+.job-body{padding:0 16px 18px;font-size:20px}
+.job-body .fig{margin-top:12px}
+.ask{display:block;margin-top:8px;font-weight:800;color:var(--brick)}
+.tag{display:inline-block;background:#E6F2F0;color:var(--teal);font-size:18px;font-weight:800;border-radius:999px;padding:3px 14px;margin:6px 0 4px}
+.go{display:inline-block;margin-top:10px;font-weight:800;color:var(--teal);font-size:20px}
+
+/* 프로그램 */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 16px}
+.tab{min-height:74px;border-radius:18px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:19px;font-weight:800;line-height:1.35;padding:10px;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.apps{display:grid;gap:12px}
+details.app{background:var(--paper);border:2px solid var(--line);border-radius:18px}
+details.app[open]{border-color:var(--teal)}
+details.app summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:56px 1fr;gap:4px 14px;align-items:start}
+details.app summary::-webkit-details-marker{display:none}
+.ico{grid-row:1/span 5;width:56px;height:56px;border-radius:14px;border:3px solid var(--navy);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:var(--navy);background:#fff}
+.ico.c-teal{border-color:var(--teal);color:var(--teal)}.ico.c-brick{border-color:var(--brick);color:var(--brick)}.ico.c-gold{border-color:#B9832A;color:#B9832A}
+.app .an{font-size:21px;font-weight:800;line-height:1.35}
+.app .ad{font-size:19px;font-weight:600}
+.app .aw{font-size:18px;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:18px;font-weight:700;border-radius:999px;padding:1px 12px;border:2px dashed #D6CBB6;color:#A79D8C}
+.chip.on.lap{border:2px solid var(--teal);color:#fff;background:var(--teal)}
+.chip.on.home{border:2px solid var(--navy);color:#fff;background:var(--navy)}
+.chip.on.ph{border:2px solid var(--brick);color:#fff;background:var(--brick)}
+.app-body{padding:0 16px 16px 86px;font-size:19px}
+.app-body ul{margin:6px 0 0;padding-left:1.1em}
+.app.small .an{font-size:20px}
+.rare{display:inline-block;font-size:18px;font-weight:700;color:var(--sub);background:var(--soft);border-radius:8px;padding:0 8px;margin-top:2px}
+.group-h{font-size:21px;margin:24px 0 10px;color:var(--sub)}
+
+/* 책 */
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.legend span{font-size:18px;font-weight:800;border-radius:999px;padding:3px 14px}
+.lg-h{background:#FCE77A}.lg-a{background:#fff;border:2px solid var(--navy)}
+.bk-progress{position:-webkit-sticky;position:sticky;top:12px;z-index:5;width:max-content;margin:12px 0 0 auto;background:var(--ink);color:#fff;border-radius:999px;padding:4px 18px;font-size:18px;font-weight:800}
+.road{list-style:none;margin:8px 0 0;padding:0 0 0 22px;border-left:4px dotted #CDBFA6;margin-left:12px;display:grid;gap:26px}
+.stn{position:relative;background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:16px;transition:opacity .6s}
+.stn::before{content:"";position:absolute;left:-36px;top:26px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--teal)}
+.motion .stn{opacity:.35}
+.motion .stn.on{opacity:1}
+.stn.on::before{background:var(--teal)}
+.stn h3{display:flex;align-items:center;gap:10px;font-size:23px}
+.stn .no{flex:none;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font-size:19px;display:flex;align-items:center;justify-content:center}
+.stn svg.art{width:100%;max-width:300px;height:auto;margin:10px auto 12px}
+.role{margin:8px 0 0;padding:10px 14px;border-radius:14px;font-size:19px;line-height:1.55}
+.role b{display:block;font-size:18px}
+.r-h{background:#FDF1B8}
+.r-a{background:#fff;border:2px solid #CBD2E4}
+.r-h.none{opacity:.45}
+.stn.on .p1{animation:pop .6s cubic-bezier(.3,1.5,.6,1) .2s both;transform-box:fill-box;transform-origin:center}
+.stn.on .p2{animation:pop .6s cubic-bezier(.3,1.5,.6,1) .9s both;transform-box:fill-box;transform-origin:center}
+.stn.on .p3{animation:pop .6s cubic-bezier(.3,1.5,.6,1) 1.8s both;transform-box:fill-box;transform-origin:center}
+.stn.on .f1{animation:fly 1.2s ease-in-out .2s both}
+.stn.on .f2{animation:fly 1.2s ease-in-out 1.2s both}
+.stn.on .draw{stroke-dasharray:320;animation:draw 1.6s ease-out .3s both}
+@keyframes draw{from{stroke-dashoffset:320}to{stroke-dashoffset:0}}
+.routes{display:grid;gap:10px;margin-top:12px}
+.route{border-radius:14px;padding:12px 14px;border:2px solid var(--line);background:#FBF7EF}
+.route b{display:block;font-size:20px}
+.route span{font-size:19px}
+.routes-note{margin-top:10px;font-size:19px;font-weight:700}
+
+footer{padding:40px 0 60px;text-align:center;color:var(--sub);font-size:18px}
+
+@media (min-width:760px){
+  body{font-size:21px}
+  h1{font-size:46px}
+  h2{font-size:34px}
+  .hero{min-height:auto;padding:90px 0 40px}
+  .devices{grid-template-columns:repeat(3,1fr)}
+  .device{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .mac-cards{grid-template-columns:1fr 1fr}
+  .fig .stage,.hero-art svg{max-width:440px;margin:0 auto}
+  .jobs{grid-template-columns:repeat(3,1fr)}
+  .apps.big{grid-template-columns:1fr 1fr}
+  .apps.sm{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+/* English page */
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Arial,sans-serif;word-break:normal;letter-spacing:0}
+h1,h2,h3{letter-spacing:-0.01em}
+.more::after{content:" Show more ▾"}
+details[open] > summary .more::after{content:" Show less ▴"}
+.helper{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.helper b{display:block;font-size:21px}
+.helper div span{display:block;font-size:18px;color:var(--sub);line-height:1.5}
+.helper .ico{grid-row:auto}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:420px;margin:0 auto 18px}
+.tiles img{width:100%;aspect-ratio:1;background:#fff;border-radius:10px;padding:6px;box-shadow:0 4px 10px rgba(31,42,68,.10)}
+.made{margin:8px auto 0;max-width:460px;padding-left:1.2em;font-size:19px;font-weight:600}
+.made li{margin-bottom:6px}
+.sample .closing{font-size:20px}
+.pane[hidden]{display:none}
+.rare{justify-self:start}
+</style>
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');
+if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('motion');})();
+</script>
+</head>
+<body>
+
+<!-- shared art -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sy-laptop" viewBox="0 0 90 60"><rect x="11" y="3" width="68" height="44" rx="4" fill="#DDEFEC" stroke="#2E7D74" stroke-width="3"/><path d="M2 50 H88 L82 58 H8 Z" fill="#2E7D74"/></symbol>
+    <symbol id="sy-janice" viewBox="0 0 60 70"><path d="M14 26 q0-22 16-22 q16 0 16 22 v14 h-32z" fill="#4A342A"/><circle cx="30" cy="23" r="12" fill="#F1D3B6"/><path d="M18 19 q12-13 24 0 q-12-5-24 0z" fill="#4A342A"/><path d="M5 69 q0-29 25-29 q25 0 25 29z" fill="#2B3A67"/></symbol>
+    <symbol id="sy-paper" viewBox="0 0 40 50"><path d="M3 3 H28 L37 12 V47 H3 Z" fill="#fff" stroke="#1F2A44" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 20 H30 M10 28 H30 M10 36 H24" stroke="#1F2A44" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<main>
+
+<header class="hero" id="top">
+  <p class="kicker">Janice's AI Agent MacBook</p>
+  <h1><span>Just say what you need.</span><span class="accent">Your AI agent does the work.</span></h1>
+  <p class="lead" style="margin-top:14px">Syllabi, lecture slides, feedback, letters, and your own wiki.</p>
+
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 340 150" width="100%">
+      <use href="#sy-laptop" x="0" y="56" width="92" height="62"/>
+      <g class="hero-card"><rect x="10" y="10" width="70" height="30" rx="14" fill="#FCE77A"/><circle cx="31" cy="25" r="3" fill="#1F2A44"/><circle cx="45" cy="25" r="3" fill="#1F2A44"/><circle cx="59" cy="25" r="3" fill="#1F2A44"/></g>
+      <path d="M94 86 H102" stroke="#CDBFA6" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>
+      <g class="hero-card" style="animation-delay:.4s"><rect x="104" y="30" width="56" height="104" rx="10" fill="#fff" stroke="#2E7D74" stroke-width="2.5"/><use href="#sy-paper" x="119" y="48" width="26" height="33"/><text class="t16" x="132" y="122" text-anchor="middle" style="font-size:13px">Syllabus</text></g>
+      <g class="hero-card" style="animation-delay:.8s"><rect x="163" y="30" width="56" height="104" rx="10" fill="#fff" stroke="#2B3A67" stroke-width="2.5"/><rect x="175" y="50" width="32" height="24" rx="3" fill="none" stroke="#2B3A67" stroke-width="2.5"/><path d="M191 74 v8 M183 84 h16" stroke="#2B3A67" stroke-width="2.5" stroke-linecap="round"/><text class="t16" x="191" y="122" text-anchor="middle" style="font-size:13px">Slides</text></g>
+      <g class="hero-card" style="animation-delay:1.2s"><rect x="222" y="30" width="56" height="104" rx="10" fill="#F4E4C1" stroke="#B5523B" stroke-width="2.5"/><path d="M236 56 h28 M236 64 h28 M236 72 h18" stroke="#B5523B" stroke-width="2.5" stroke-linecap="round"/><path d="M252 82 l4 4 l9 -10" fill="none" stroke="#3B9B5A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text class="t16" x="250" y="122" text-anchor="middle" style="font-size:12px">Feedback</text></g>
+      <g class="hero-card" style="animation-delay:1.6s"><rect x="281" y="30" width="56" height="104" rx="10" fill="#fff" stroke="#2B3A67" stroke-width="2.5"/><path d="M292 56 h34 v24 h-34 z M292 56 l17 13 l17 -13" fill="none" stroke="#2B3A67" stroke-width="2.5" stroke-linejoin="round"/><text class="t16" x="309" y="122" text-anchor="middle" style="font-size:13px">Letters</text></g>
+    </svg>
+  </div>
+  <style>.motion .hero-card{animation:pop .6s cubic-bezier(.3,1.5,.6,1) both;transform-box:fill-box;transform-origin:center}</style>
+
+  <p class="reassure"><span>It's all set up already.</span><span>Nothing to memorize.</span></p>
+  <p class="down" id="down">Scroll down<b aria-hidden="true">↓</b></p>
+</header>
+
+<hr class="rule">
+
+<!-- 1 -->
+<section id="good">
+  <span class="sec-num">1</span>
+  <h2>What your AI agent can do</h2>
+  <p class="quiet" style="font-size:19px">Tap a card to see more.</p>
+  <div class="jobs">
+    <details class="job" data-group="job">
+      <summary><svg class="ji" viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="6" width="36" height="42" rx="4" fill="#E1E5F0" stroke="#2B3A67" stroke-width="3"/><path d="M8 16 H44" stroke="#2B3A67" stroke-width="3"/><path d="M15 26 h8 M29 26 h8 M15 35 h8 M29 35 h8" stroke="#2B3A67" stroke-width="3" stroke-linecap="round"/></svg><span class="jn">Course planning</span><span class="jq">"Make a 15-week syllabus for my leadership class."</span><span class="more"></span></summary>
+      <div class="job-body">
+        <p>Syllabi, course calendars, lesson plans, assignment sheets, rubrics, and quizzes with a separate answer key.</p>
+        <p>Before it hands anything over, it checks that grade weights add up to 100%, rubric points add up, lesson minutes fit the class time, and each date falls on the right weekday.</p>
+        <span class="tag">teaching-kit</span>
+      </div>
+    </details>
+    <details class="job" data-group="job">
+      <summary><svg class="ji" viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="8" width="40" height="28" rx="4" fill="#DDEFEC" stroke="#2E7D74" stroke-width="3"/><path d="M26 36 v8 M17 46 h18" stroke="#2E7D74" stroke-width="3" stroke-linecap="round"/><path d="M14 28 l7-8 l6 5 l9-10" fill="none" stroke="#2E7D74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="jn">Leadership sessions</span><span class="jq">"Plan a 90-minute session on servant leadership."</span><span class="more"></span></summary>
+      <div class="job-body">
+        <p>It works in three steps. First an outline with timings, and you approve it. Then slides and handouts. Last, a one-page plan for running the session.</p>
+        <p>It only uses a quote, a theorist's name, or a number if it finds the source. If it can't check something, it leaves it out and tells you. Each case study is marked as real (with sources) or made up for teaching.</p>
+        <span class="tag">leadership-lectures</span>
+      </div>
+    </details>
+    <details class="job" data-group="job">
+      <summary><svg class="ji" viewBox="0 0 52 52" aria-hidden="true"><use href="#sy-paper" x="6" y="4" width="32" height="40"/><path d="M30 34 l14 -14 l4 4 l-14 14 l-6 2 z" fill="#E3A64A" stroke="#B5523B" stroke-width="2.5" stroke-linejoin="round"/></svg><span class="jn">Feedback on student writing</span><span class="jq">"Draft comments on this essay using my rubric."</span><span class="more"></span></summary>
+      <div class="job-body">
+        <p>It writes comments in the margin. It does not rewrite the student's essay.</p>
+        <p>Student names, grades, and essays stay on your computer. They aren't uploaded to other websites.</p>
+        <span class="tag">teaching-kit</span>
+      </div>
+    </details>
+    <details class="job" data-group="job">
+      <summary><svg class="ji" viewBox="0 0 52 52" aria-hidden="true"><rect x="5" y="12" width="42" height="30" rx="4" fill="#fff" stroke="#2B3A67" stroke-width="3"/><path d="M5 14 l21 16 l21 -16" fill="none" stroke="#2B3A67" stroke-width="3" stroke-linejoin="round"/></svg><span class="jn">Letters and emails</span><span class="jq">"Write a recommendation letter for Min-ji. Here are my notes."</span><span class="more"></span></summary>
+      <div class="job-body">
+        <p>Recommendation letters, emails to your department, and replies to students.</p>
+        <p>A recommendation letter only uses facts you give it. It never sends anything. You read it and send it yourself.</p>
+        <span class="tag">humanize-english</span> <span class="tag">Shimei</span>
+      </div>
+    </details>
+    <details class="job" data-group="job">
+      <summary><svg class="ji" viewBox="0 0 52 52" aria-hidden="true"><rect x="10" y="4" width="32" height="44" rx="3" fill="#F4E4C1" stroke="#B5523B" stroke-width="3"/><circle cx="26" cy="20" r="7" fill="#E3A64A"/><path d="M16 36 h20 M18 42 h16" stroke="#B5523B" stroke-width="3" stroke-linecap="round"/></svg><span class="jn">Posters and handouts</span><span class="jq">"Make a poster for the leadership workshop."</span><span class="more"></span></summary>
+      <div class="job-body">
+        <p>Workshop posters, flyers, invitations, and printed handouts. The design helpers make it and then check it before you see it.</p>
+        <span class="tag">Dorcas</span> <span class="tag">Bezalel</span> <span class="tag">Huram</span>
+      </div>
+    </details>
+    <details class="job" data-group="job">
+      <summary><svg class="ji" viewBox="0 0 52 52" aria-hidden="true"><circle cx="14" cy="14" r="7" fill="#DDEFEC" stroke="#2E7D74" stroke-width="3"/><circle cx="38" cy="16" r="7" fill="#E1E5F0" stroke="#2B3A67" stroke-width="3"/><circle cx="24" cy="38" r="8" fill="#F4E4C1" stroke="#B5523B" stroke-width="3"/><path d="M20 17 L32 16 M17 20 L22 31 M35 22 L28 32" stroke="#8A7A66" stroke-width="2.5"/></svg><span class="jn">Your own wiki</span><span class="jq">"Add this article to my wiki."</span><span class="more"></span></summary>
+      <div class="job-body">
+        <p>Everything you read and teach goes into one wiki in your Documents folder. The agent writes linked notes in English, and you can read them in Obsidian.</p>
+        <p>Later you can ask, "What have I collected on servant leadership?"</p>
+        <span class="tag">kb-wiki-builder</span>
+      </div>
+    </details>
+  </div>
+
+  <h3 class="sub-h">One sentence, one whole lesson</h3>
+  <figure class="fig anim">
+    <svg class="stage" viewBox="0 0 340 280" role="img" aria-label="Janice asks for a lesson, approves an outline, and gets slides, a handout, and a rubric that have been checked">
+      <g data-show="1" data-mid>
+        <use href="#sy-janice" x="30" y="70" width="110" height="128"/>
+        <g class="k-pop" style="animation-delay:.3s"><rect x="150" y="60" width="176" height="74" rx="18" fill="#FCE77A"/><text class="t16" x="238" y="92" text-anchor="middle" style="font-size:16px">"Plan week 3 on</text><text class="t16" x="238" y="116" text-anchor="middle" style="font-size:16px">servant leadership."</text></g>
+        <text class="t" x="85" y="228" text-anchor="middle">You</text>
+      </g>
+      <g data-show="2" data-mid>
+        <rect x="90" y="30" width="160" height="190" rx="10" fill="#fff" stroke="#2B3A67" stroke-width="2.5"/>
+        <text class="t16" x="170" y="60" text-anchor="middle">Outline</text>
+        <g class="k-pop" style="animation-delay:.3s"><text x="110" y="94" style="font-size:15px;font-weight:600">0:00 Warm-up</text></g>
+        <g class="k-pop" style="animation-delay:.7s"><text x="110" y="122" style="font-size:15px;font-weight:600">0:15 Reading talk</text></g>
+        <g class="k-pop" style="animation-delay:1.1s"><text x="110" y="150" style="font-size:15px;font-weight:600">0:45 Case study</text></g>
+        <g class="k-pop" style="animation-delay:1.5s"><text x="110" y="178" style="font-size:15px;font-weight:600">1:15 Journal</text></g>
+        <g class="k-pop" style="animation-delay:2s"><circle cx="250" cy="214" r="22" fill="#3B9B5A"/><path d="M240 214 l7 7 l13 -14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text class="t16" x="170" y="256" text-anchor="middle">You say "OK"</text>
+      </g>
+      <g data-show="3" data-mid>
+        <use href="#sy-laptop" x="125" y="8" width="90" height="60"/>
+        <g class="k-fly" style="--fx:110px;--fy:-90px"><rect x="20" y="98" width="90" height="70" rx="8" fill="#fff" stroke="#2B3A67" stroke-width="2.5"/><text class="t16" x="65" y="190" text-anchor="middle">Slides</text></g>
+        <g class="k-fly" style="--fx:0px;--fy:-90px;animation-delay:.6s"><rect x="125" y="94" width="90" height="80" rx="4" fill="#fff" stroke="#2E7D74" stroke-width="2.5"/><path d="M137 114 h66 M137 128 h66 M137 142 h46" stroke="#2E7D74" stroke-width="2.5" stroke-linecap="round"/><text class="t16" x="170" y="196" text-anchor="middle">Handout</text></g>
+        <g class="k-fly" style="--fx:-110px;--fy:-90px;animation-delay:1.2s"><rect x="230" y="98" width="90" height="70" rx="4" fill="#F4E4C1" stroke="#B5523B" stroke-width="2.5"/><path d="M230 121 h90 M230 144 h90 M260 98 v70 M290 98 v70" stroke="#B5523B" stroke-width="2"/><text class="t16" x="275" y="190" text-anchor="middle">Rubric</text></g>
+      </g>
+      <g data-show="4" data-mid>
+        <rect x="30" y="40" width="280" height="170" rx="16" fill="#fff" stroke="#E7DDCB" stroke-width="2.5"/>
+        <g class="k-pop" style="animation-delay:.2s"><circle cx="62" cy="80" r="14" fill="#3B9B5A"/><path d="M55 80 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="88" y="86" style="font-size:17px;font-weight:700">Points add up to 100</text></g>
+        <g class="k-pop" style="animation-delay:.8s"><circle cx="62" cy="125" r="14" fill="#3B9B5A"/><path d="M55 125 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="88" y="131" style="font-size:17px;font-weight:700">Fits in 90 minutes</text></g>
+        <g class="k-pop" style="animation-delay:1.4s"><circle cx="62" cy="170" r="14" fill="#3B9B5A"/><path d="M55 170 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="88" y="176" style="font-size:17px;font-weight:700">Every quote has a source</text></g>
+        <text class="t16" x="170" y="250" text-anchor="middle">Checked before you see it</text>
+      </g>
+    </svg>
+    <div class="cap" aria-live="polite"></div>
+    <ol class="steps">
+      <li>You say what you need, in your own words.</li>
+      <li>It shows you an outline with timings first. You say "OK" or change it.</li>
+      <li>It makes the slides, the handout, and the rubric.</li>
+      <li>It checks the numbers, the timing, and the sources before you see anything.</li>
+    </ol>
+    <button class="replay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Play again</button>
+    <span class="paused-tag">Paused. Tap to continue</span>
+  </figure>
+</section>
+
+<hr class="rule">
+
+<!-- 2 -->
+<section id="team">
+  <span class="sec-num">2</span>
+  <h2>Your helper team</h2>
+  <p class="lead">Eight helpers live in Claude Code. You don't call them by name. The agent brings in the right one.</p>
+  <div class="apps big">
+    <div class="helper"><span class="ico c-teal">S</span><div><b>Shimei</b><span>Proofreading. Checks grammar, names, dates, and citation format (APA, MLA, Chicago).</span></div></div>
+    <div class="helper"><span class="ico c-brick">M</span><div><b>Micaiah</b><span>The honest critic. Asks "Is this a good idea?" and points out weak spots before you commit.</span></div></div>
+    <div class="helper"><span class="ico">P</span><div><b>Priscilla</b><span>Turns a short request into clear instructions for the others. Good for when you're not sure how to ask.</span></div></div>
+    <div class="helper"><span class="ico c-gold">S</span><div><b>Shemaiah</b><span>Keeps your files tidy. Suggests where things go, starting with Teaching and Research folders.</span></div></div>
+    <div class="helper"><span class="ico c-teal">O</span><div><b>Oholiab</b><span>Plans how a page or handout is laid out, so it's easy to read.</span></div></div>
+    <div class="helper"><span class="ico">B</span><div><b>Bezalel</b><span>Makes it look good: colors, type, and spacing.</span></div></div>
+    <div class="helper"><span class="ico c-brick">D</span><div><b>Dorcas</b><span>Graphic design for posters, flyers, invitations, and print.</span></div></div>
+    <div class="helper"><span class="ico c-gold">H</span><div><b>Huram</b><span>Checks finished images: cut-off text, blurry pictures, crooked layout.</span></div></div>
+  </div>
+  <div class="note">
+    <h3>Also on board</h3>
+    <ul>
+      <li><b>Baruch</b>: helps you fill in official paperwork in Korea yourself.</li>
+      <li><b>Paper check</b>: checks citations against the real source and catches made-up ones.</li>
+      <li><b>Video edit</b>: trims video and adds English or Korean subtitles automatically.</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- 3 -->
+<section id="apps">
+  <span class="sec-num">3</span>
+  <h2>What's on your MacBook</h2>
+  <p class="lead">You only need a few of these.<br>The agent handles the rest.</p>
+  <div class="tabs" role="group" aria-label="Switch app lists">
+    <button class="tab" type="button" data-pane="pane-me" aria-pressed="true">What<br>you use</button>
+    <button class="tab" type="button" data-pane="pane-bg" aria-pressed="false">What the<br>agent uses</button>
+  </div>
+  <div class="pane" id="pane-me">
+    <div class="apps big">
+      <details class="app" data-group="app">
+        <summary><span class="ico">C</span><span class="an">Claude</span><span class="ad">Where you talk to your agent</span><span class="aw">When: anytime. In the Dock.</span></summary>
+        <div class="app-body"><p>Open it and type, or talk. The "Code" tab on the left is the same agent that can make files on your Mac.</p></div>
+      </details>
+      <details class="app" data-group="app">
+        <summary><span class="ico c-teal">W</span><span class="an">Warp</span><span class="ad">The easy terminal</span><span class="aw">When: type <b>claude</b> and press Return</span></summary>
+        <div class="app-body"><p>This opens Claude Code, the full agent with all your helpers. Type <b>codex</b> instead to use ChatGPT's agent.</p></div>
+      </details>
+      <details class="app" data-group="app">
+        <summary><span class="ico c-brick">O</span><span class="an">Obsidian</span><span class="ad">Read your wiki</span><span class="aw">When: browsing your notes</span></summary>
+        <div class="app-body"><p>Your wiki lives in Documents › Wiki. The agent writes it; you read it here.</p></div>
+      </details>
+      <details class="app" data-group="app">
+        <summary><span class="ico c-gold">G</span><span class="an">ChatGPT</span><span class="ad">A second opinion</span><span class="aw">When: you want another view</span></summary>
+        <div class="app-body"><p>Also in the Dock. Use it the same way as Claude.</p></div>
+      </details>
+    </div>
+    <h3 class="group-h">Now and then</h3>
+    <div class="apps sm">
+      <details class="app small" data-group="app">
+        <summary><span class="ico">V</span><span class="an">VS Code</span><span class="ad">See files and the agent side by side</span><span class="rare">Optional</span></summary>
+        <div class="app-body"><p>Files on the left, the document in the middle, Claude on the right.</p></div>
+      </details>
+      <details class="app small" data-group="app">
+        <summary><span class="ico c-teal">F</span><span class="an">Figma, Canva</span><span class="ad">Touch up a design yourself</span><span class="rare">Optional</span></summary>
+        <div class="app-body"><p>For small changes to a poster or a slide the agent made.</p></div>
+      </details>
+    </div>
+  </div>
+  <div class="pane" id="pane-bg" hidden>
+    <div class="apps">
+      <details class="app" data-group="app2" open>
+        <summary><span class="ico">⚙</span><span class="an">The agent's toolbox</span><span class="ad">Nothing for you to do here</span><span class="aw">It picks the right tool by itself</span></summary>
+        <div class="app-body"><ul>
+          <li>Claude Code and Codex: the agents themselves</li>
+          <li>IeumOffice: Word, Excel, PowerPoint, and PDF files</li>
+          <li>DesignCraft, PhotoCraft, VectorCraft: page layout, photos, and drawings</li>
+          <li>Blender, FreeCAD, Inkscape: 3D and drawing tools</li>
+          <li>Video tools: trimming and automatic subtitles. The speech-to-text runs on your Mac, so your audio stays on your Mac.</li>
+          <li>Fonts for English and Korean</li>
+        </ul></div>
+      </details>
+    </div>
+  </div>
+  <p class="say-end">To start, you only need Claude.</p>
+</section>
+
+<hr class="rule">
+
+<!-- 4 -->
+<section id="say">
+  <span class="sec-num">4</span>
+  <h2>Just talk to it like this</h2>
+  <div class="fig" id="chatfig" style="padding:12px">
+    <div class="chat" aria-label="Example conversation with the AI agent">
+      <p class="msg me"><span class="who">You</span>Make a rubric for a 5-paragraph argument essay. 100 points.</p>
+      <p class="msg ai"><span class="who">AI agent</span>Done. Four criteria, four levels. The points add up to 100.</p>
+      <p class="msg me"><span class="who">You</span>Turn my week 4 notes into slides.</p>
+      <p class="msg ai"><span class="who">AI agent</span>Here's the outline first. Shall I go ahead?</p>
+      <p class="msg me"><span class="who">You</span>Does this letter sound natural?</p>
+      <p class="msg ai"><span class="who">AI agent</span>Mostly. I'd change two lines. Here they are.</p>
+      <p class="msg me"><span class="who">You</span>I'm stuck. What do I do now?</p>
+      <p class="msg ai"><span class="who">AI agent</span>No problem. Let's go one step at a time.</p>
+    </div>
+    <button class="replay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Play again</button>
+  </div>
+  <p class="say-end">No commands to learn.<br>English or Korean, both work.</p>
+
+  <div class="note">
+    <h3>Two things for you to check</h3>
+    <ul>
+      <li>Names, dates, and grades</li>
+      <li>Anything before you send it or hand it out</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- 5 -->
+<section id="course">
+  <span class="sec-num">5</span>
+  <h2>A real sample: Leading Like a Shepherd</h2>
+  <p class="lead">To show what it can do, we made a full leadership course with it.</p>
+  <div class="sample">
+    <div class="tiles" aria-hidden="true"><img src="images/tiles/w01.svg" alt=""><img src="images/tiles/w02.svg" alt=""><img src="images/tiles/w03.svg" alt=""><img src="images/tiles/w04.svg" alt=""><img src="images/tiles/w05.svg" alt=""><img src="images/tiles/w06.svg" alt=""><img src="images/tiles/w07.svg" alt=""><img src="images/tiles/w08.svg" alt=""><img src="images/tiles/w09.svg" alt=""><img src="images/tiles/w10.svg" alt=""><img src="images/tiles/w11.svg" alt=""><img src="images/tiles/w12.svg" alt=""></div>
+    <h3>Leading Like a Shepherd</h3>
+    <p class="hint">A 12-week study guide to W. Phillip Keller's <i>A Shepherd Looks at Psalm 23</i>. One chapter and one line of the Psalm each week.</p>
+    <ul class="made">
+      <li>12 weekly units, a final project, a glossary, and references</li>
+      <li>A study website with search, and a print-ready PDF</li>
+      <li>The final project handout as a Word file and a PDF</li>
+      <li>Citations in APA style, with page numbers</li>
+    </ul>
+  </div>
+
+  <h3 class="sub-h">Each week looks like this</h3>
+  <div class="legend"><span class="lg-h">Students do</span><span class="lg-a">The agent wrote</span></div>
+  <p class="bk-progress" aria-hidden="true">Step <span id="bk-n">1</span> / 5</p>
+  <ol class="road">
+    <li class="stn" id="b1" data-n="1"><h3><span class="no">1</span>Before you read</h3>
+      <p class="role r-a"><b>The agent wrote</b>Two warm-up questions.</p></li>
+    <li class="stn" data-n="2"><h3><span class="no">2</span>Reading</h3>
+      <p class="role r-h"><b>Students do</b>Read one chapter of Keller, about 6 to 11 pages.</p></li>
+    <li class="stn" data-n="3"><h3><span class="no">3</span>Summary and "From the shepherd's field"</h3>
+      <p class="role r-a"><b>The agent wrote</b>A check on what they read. It doesn't replace the chapter.</p></li>
+    <li class="stn" data-n="4"><h3><span class="no">4</span>Leadership connection</h3>
+      <p class="role r-a"><b>The agent wrote</b>What the chapter means for leading a classroom, a team, or a family. It's marked as our reading, not Keller's own claim.</p></li>
+    <li class="stn" data-n="5"><h3><span class="no">5</span>Discussion, activity, and journal</h3>
+      <p class="role r-h"><b>Students do</b>Talk it over in class and write a journal entry.</p></li>
+  </ol>
+  <button class="replay" id="book-replay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>See it again</button>
+  <p class="closing"><span>Want one for another book?</span><span>Just say:</span><span>"Make a 12-week guide like the Shepherd one."</span></p>
+</section>
+
+<hr class="rule">
+
+<!-- 6 -->
+<section id="safe">
+  <span class="sec-num">6</span>
+  <h2>Promises this computer keeps</h2>
+  <ul class="safe">
+    <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="18" r="10" fill="#F1D3B6"/><path d="M10 52 q0-22 18-22 q18 0 18 22z" fill="#2B3A67"/></svg><span>It's set up only for you. None of my own files or accounts are on it.</span></li>
+    <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="#FBE3D9"/><text x="28" y="40" text-anchor="middle" style="font-size:34px;font-weight:800;fill:#B5523B">?</text></svg><span>It asks first before it deletes, sends, or pays for anything.</span></li>
+    <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="22" cy="18" r="9" fill="#F1D3B6"/><path d="M6 50 q0-20 16-20 q16 0 16 20z" fill="#7F9CC4"/><rect x="32" y="32" width="20" height="16" rx="3" fill="#2B3A67"/><path d="M36 32 v-5 a6 6 0 0 1 12 0 v5" fill="none" stroke="#2B3A67" stroke-width="3"/></svg><span>Student names, grades, and essays are not uploaded to other websites.</span></li>
+    <li><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 12 h20 v34 h-20z M30 12 h20 v34 h-20z" fill="#F4E4C1" stroke="#B5523B" stroke-width="2.5" stroke-linejoin="round"/><circle cx="42" cy="42" r="11" fill="#3B9B5A"/><path d="M37 42 l4 4 l7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No quotes or numbers without a source. If it can't check something, it tells you.</span></li>
+  </ul>
+  <p class="small-warn">Never type a password or card number into the chat.</p>
+</section>
+
+<hr class="rule">
+
+<!-- 7 -->
+<section id="next">
+  <span class="sec-num">7</span>
+  <h2>Your first day</h2>
+  <p class="lead" style="text-align:center">A few sign-ins with your own accounts, and you're ready.</p>
+  <ol class="todo">
+    <li><span class="n">1</span><div><b>Sign in to Claude and ChatGPT</b><span>Open each app in the Dock and sign in with your own account.</span></div></li>
+    <li><span class="n">2</span><div><b>Sign in once in Warp</b><span>Open Warp, type <b>claude</b>, press Return, and follow the sign-in. Do the same with <b>codex</b>.</span></div></li>
+    <li><span class="n">3</span><div><b>Open your wiki</b><span>In Obsidian, click "Open folder as vault" and choose Documents › Wiki.</span></div></li>
+    <li><span class="n">4</span><div><b>Try one real task</b><span>"Make a rubric for my next assignment." Start small.</span></div></li>
+  </ol>
+  <div class="note">
+    <h3>Forgot something?</h3>
+    <p>There's a short guide on your Desktop: <b>AI Helpers - Quick Guide.txt</b>.</p>
+  </div>
+
+  <p class="closing"><span>You don't have to remember any of this.</span><span>Just ask Claude.</span><span>Or message me anytime.</span></p>
+</section>
+
+</main>
+<footer>Janice's AI Agent MacBook</footer>
+
+<script>
+(function(){
+  var motion = document.documentElement.classList.contains('motion');
+  var STEP = 2900;
+
+  function rangeSet(s, n){
+    var set = {};
+    String(s).split(',').forEach(function(p){
+      p = p.trim(); if(!p) return;
+      var m = p.split('-'), a = +m[0], b = m.length > 1 ? (m[1] === '' ? n : +m[1]) : a;
+      for(var i = a; i <= b; i++) set[i] = true;
+    });
+    return set;
+  }
+
+  function Player(fig){
+    var self = this;
+    this.fig = fig;
+    this.caps = [].map.call(fig.querySelectorAll('.steps li'), function(li){ return li.textContent; });
+    this.n = this.caps.length;
+    this.capEl = fig.querySelector('.cap');
+    this.shows = [].map.call(fig.querySelectorAll('[data-show]'), function(el){ return {el:el, set:rangeSet(el.getAttribute('data-show'), self.n)}; });
+    this.dims = [].map.call(fig.querySelectorAll('[data-dim]'), function(el){ return {el:el, set:rangeSet(el.getAttribute('data-dim'), self.n)}; });
+    this.cur = 0; this.timer = null; this.played = false; this.paused = false;
+    var stage = fig.querySelector('.stage');
+    if(stage) stage.addEventListener('click', function(){ self.toggle(); });
+    var rb = fig.querySelector('.replay');
+    if(rb) rb.addEventListener('click', function(){ self.play(); });
+  }
+  Player.prototype.go = function(i){
+    i = Math.max(0, Math.min(i, this.n));
+    this.cur = i;
+    this.shows.forEach(function(o){ o.el.classList.toggle('vis', !!o.set[i]); });
+    this.dims.forEach(function(o){ o.el.classList.toggle('dim', !!o.set[i]); });
+    if(this.capEl && i > 0){
+      this.capEl.innerHTML = (this.n > 1 ? '<small>' + i + ' / ' + this.n + '</small>' : '') + this.caps[i-1];
+    }
+  };
+  Player.prototype.next = function(){
+    var self = this;
+    clearTimeout(this.timer);
+    if(this.cur < this.n){
+      this.timer = setTimeout(function(){ self.go(self.cur + 1); self.next(); }, STEP);
+    }
+  };
+  Player.prototype.play = function(){
+    this.played = true; this.paused = false; this.fig.classList.remove('paused');
+    clearTimeout(this.timer);
+    this.go(0);
+    void this.fig.offsetWidth;
+    this.go(1);
+    this.next();
+  };
+  Player.prototype.toggle = function(){
+    if(!motion) return;
+    if(this.paused){ this.paused = false; this.fig.classList.remove('paused'); this.next(); }
+    else if(this.timer && this.cur < this.n){ this.paused = true; this.fig.classList.add('paused'); clearTimeout(this.timer); }
+  };
+  Player.prototype.end = function(){ clearTimeout(this.timer); this.go(this.n); };
+
+  var players = [].map.call(document.querySelectorAll('.anim'), function(f){ var p = new Player(f); f._p = p; return p; });
+  players.forEach(function(p){ if(motion) p.go(1); else p.end(); });
+
+  
+  var chatFig = document.getElementById('chatfig');
+  var msgs = chatFig.querySelectorAll('.msg');
+  var chatTimers = [];
+  function playChat(){
+    chatTimers.forEach(clearTimeout); chatTimers = [];
+    [].forEach.call(msgs, function(m){ m.classList.remove('vis'); });
+    [].forEach.call(msgs, function(m, i){ chatTimers.push(setTimeout(function(){ m.classList.add('vis'); }, 400 + i * 1100)); });
+  }
+  if(!motion){ [].forEach.call(msgs, function(m){ m.classList.add('vis'); }); }
+  chatFig.querySelector('.replay').addEventListener('click', playChat);
+  chatFig._chat = true;
+
+  
+  if(motion){
+    var targets = players.map(function(p){ return p.fig; }).concat([chatFig]);
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(!e.isIntersecting) return;
+          var t = e.target;
+          if(t._chat){ if(!t._done){ t._done = true; playChat(); } }
+          else if(t._p && !t._p.played){ t._p.play(); }
+        });
+      }, {threshold:0.4});
+      targets.forEach(function(t){ io.observe(t); });
+    } else {
+      players.forEach(function(p){ p.play(); }); playChat();
+    }
+  }
+
+  
+  var picks = document.querySelectorAll('.pick');
+  [].forEach.call(picks, function(btn){
+    btn.addEventListener('click', function(){
+      [].forEach.call(picks, function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      [].forEach.call(document.querySelectorAll('.scn'), function(f){
+        var on = f.id === btn.getAttribute('data-target');
+        f.hidden = !on;
+        if(!on && f._p) clearTimeout(f._p.timer);
+        if(on && f._p){ if(motion) f._p.play(); else f._p.end(); }
+      });
+    });
+  });
+
+  
+  [].forEach.call(document.querySelectorAll('details[data-group]'), function(d){
+    d.addEventListener('toggle', function(){
+      if(!d.open) { var f0 = d.querySelector('.anim'); if(f0 && f0._p) clearTimeout(f0._p.timer); return; }
+      var g = d.getAttribute('data-group');
+      [].forEach.call(document.querySelectorAll('details[data-group="' + g + '"]'), function(o){ if(o !== d) o.open = false; });
+      var f = d.querySelector('.anim');
+      if(f && f._p){ if(motion) f._p.play(); else f._p.end(); }
+    });
+  });
+
+  
+  var tabs = document.querySelectorAll('.tab');
+  [].forEach.call(tabs, function(t){
+    t.addEventListener('click', function(){
+      [].forEach.call(tabs, function(o){
+        var on = o === t;
+        o.setAttribute('aria-pressed', on ? 'true' : 'false');
+        document.getElementById(o.getAttribute('data-pane')).hidden = !on;
+      });
+    });
+  });
+
+  
+  var stns = document.querySelectorAll('.stn');
+  var bkN = document.getElementById('bk-n');
+  if(motion && 'IntersectionObserver' in window){
+    var sio = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('on'); bkN.textContent = e.target.getAttribute('data-n'); }
+      });
+    }, {threshold:0.5});
+    [].forEach.call(stns, function(el){ sio.observe(el); });
+    document.getElementById('book-replay').addEventListener('click', function(){
+      [].forEach.call(stns, function(el){ el.classList.remove('on'); sio.unobserve(el); });
+      bkN.textContent = '1';
+      document.getElementById('b1').scrollIntoView({behavior:'smooth', block:'center'});
+      setTimeout(function(){ [].forEach.call(stns, function(el){ sio.observe(el); }); }, 700);
+    });
+  } else {
+    [].forEach.call(stns, function(el){ el.classList.add('on'); });
+    var br = document.getElementById('book-replay'); if(br) br.style.display = 'none';
+    var bp = document.querySelector('.bk-progress'); if(bp) bp.style.display = 'none';
+  }
+
+  
+  var down = document.getElementById('down');
+  window.addEventListener('scroll', function onS(){
+    if(window.scrollY > 40){ down.classList.add('gone'); window.removeEventListener('scroll', onS); }
+  }, {passive:true});
+})();
+</script>
+
+
+</body>
+</html>
